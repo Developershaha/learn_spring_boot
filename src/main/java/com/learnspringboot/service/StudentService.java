@@ -36,5 +36,7 @@ public interface   StudentService {
     List<StudentProjectionDto> findAllStudentProjections();
 
     //
-    public List<StudentResponseDto> searchStudents(String firstName,String email,String course);
+    public List<StudentResponseDto> searchStudents(String firstName, String email, String course);
+
+    List<StudentResponseDto> getAllStudentCustom();
 }

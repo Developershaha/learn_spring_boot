@@ -300,6 +300,15 @@ public class StudentServiceImpl implements StudentService {
                   .toList();
       }
 
+      @Override
+      public List<StudentResponseDto> getAllStudentCustom() {
+        List<Student> students=studentRepository.findStudentCustom();
+          return students.stream()
+                  .map(this::mapToResponseDto)
+                  .toList();
+
+    }
+
       // ENTITY TO RESPONSE DTO MAPPING
     private StudentResponseDto mapToResponseDto(Student student) {
 

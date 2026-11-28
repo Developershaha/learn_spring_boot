@@ -3,6 +3,7 @@ package com.learnspringboot.repository;
 import com.learnspringboot.dto.StudentProjectionDto;
 import com.learnspringboot.entity.Student;
 import com.learnspringboot.projection.StudentProjection;
+import com.learnspringboot.repository.custom.StudentRepositoryCustom;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -16,7 +17,7 @@ import java.util.Optional;
 
 
 @Repository
-public interface StudentRepository extends JpaRepository<Student,Long> , JpaSpecificationExecutor<Student> {
+public interface StudentRepository extends JpaRepository<Student,Long> , JpaSpecificationExecutor<Student> , StudentRepositoryCustom {
     boolean existsByEmail(String email);
     // write derived query
     Optional<Student> findByEmail(String email);

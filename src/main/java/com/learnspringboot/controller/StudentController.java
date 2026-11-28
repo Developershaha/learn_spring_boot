@@ -255,4 +255,9 @@ public class StudentController {
 
         return ResponseEntity.ok(response);
     }
-}
+
+    @GetMapping("/custom")
+    public List<StudentResponseDto> getAllStudentCustom(){
+        return studentService.getAllStudentCustom();
+    }
+ }
