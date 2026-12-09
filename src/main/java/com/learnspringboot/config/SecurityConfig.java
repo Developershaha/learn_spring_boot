@@ -2,18 +2,65 @@ package com.learnspringboot.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 public class SecurityConfig {
 
     @Bean
+
+    //we have configured authentication
     public SecurityFilterChain securityFilterChain(HttpSecurity http) {
-        http.authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/students").permitAll()
+        http
+                .csrf(csrf->csrf.disable())
+                .authorizeHttpRequests(auth -> auth
+
+                // GET --> USER and ADMIN
+                .requestMatchers(HttpMethod.GET,"/api/students/**")
+                .hasAnyRole("USER","ADMIN")
+                // ADMIN CAN DO
+                .requestMatchers(HttpMethod.POST,"/api/students/**")
+                .hasAnyRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT,"/api/students/**")
+                .hasAnyRole("ADMIN")
+                .requestMatchers(HttpMethod.PATCH,"/api/students/**")
+                .hasAnyRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE,"/api/students/**")
+                .hasAnyRole("ADMIN")
+             // ANY OTHER REQUEST
                 .anyRequest().authenticated()
-        );
+        ).httpBasic(Customizer.withDefaults());
+        // enable basic authentication
+
         return http.build();
+    }
+
+    @Bean
+    public UserDetailsService userDetailsService(){
+
+        // normal user
+
+        UserDetails user= User.builder()
+                .username("user")
+                .password("{noop}password")
+                .roles("USER")
+                .build();
+
+        //admin
+        UserDetails admin= User.builder()
+                .username("admin")
+                .password("{noop}admin")
+                .roles("USER")
+                .build();
+
+        return new InMemoryUserDetailsManager(user,admin);
+
     }
 }
