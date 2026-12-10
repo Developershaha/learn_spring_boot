@@ -20,6 +20,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -39,6 +40,7 @@ public class StudentServiceImpl implements StudentService {
     private final StudentRepository studentRepository;
     private final DepartmentRepository departmentRepository;
     private final CourseRepository courseRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public StudentResponseDto saveStudent(StudentRequestDto dto) {
@@ -73,7 +75,7 @@ public class StudentServiceImpl implements StudentService {
         student.setFirstName(dto.getFirstName());
         student.setLastName(dto.getLastName());
         student.setEmail(email);
-        student.setPassword(dto.getPassword());
+        student.setPassword(passwordEncoder.encode(dto.getPassword()));
         student.setCreatedAt(LocalDateTime.now());
         student.setAddress(address);
         student.setDepartment(department);
